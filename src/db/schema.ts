@@ -1,6 +1,6 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-const DATABASE_VERSION = 6;
+const DATABASE_VERSION = 7;
 
 const CREATE_TABLES = `
 CREATE TABLE IF NOT EXISTS profile (
@@ -122,6 +122,17 @@ export async function migrateDbIfNeeded(db: SQLiteDatabase): Promise<void> {
     // list in src/lib/countries.ts can grow without another migration.
     await db.execAsync('ALTER TABLE profile ADD COLUMN country TEXT');
     currentDbVersion = 6;
+  }
+
+  if (currentDbVersion === 6) {
+    // One row per date the "goal reached" alert has been shown, so it never repeats for that day.
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS goal_alerts (
+        date TEXT PRIMARY KEY,
+        created_at TEXT NOT NULL
+      );
+    `);
+    currentDbVersion = 7;
   }
 
   await db.execAsync(`PRAGMA user_version = ${DATABASE_VERSION}`);

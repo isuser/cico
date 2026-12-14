@@ -221,7 +221,11 @@
       "duration": "Duration (minutes)",
       "caloriesPreview": "{{calories}} kcal burned"
     },
-    "exerciseEntrySummary": "{{minutes}} min · {{calories}} kcal burned"
+    "exerciseEntrySummary": "{{minutes}} min · {{calories}} kcal burned",
+    "goalReached": {
+      "title": "Goal reached",
+      "message": "You've reached your calorie goal for today."
+    }
   },
   "addFood": {
     "productNotFound": {

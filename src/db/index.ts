@@ -5,3 +5,4 @@ export * from './foods';
 export * from './foodLogs';
 export * from './weightLogs';
 export * from './exerciseLogs';
+export * from './goalAlerts';
