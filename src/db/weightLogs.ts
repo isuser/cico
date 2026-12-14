@@ -48,3 +48,8 @@ export async function getWeightLogForDate(
 export async function getLatestWeightLog(db: SQLiteDatabase): Promise<WeightLog | null> {
   return db.getFirstAsync<WeightLog>('SELECT * FROM weight_logs ORDER BY date DESC LIMIT 1');
 }
+
+/** Every weight entry ever logged, ordered oldest to newest. */
+export async function getAllWeightLogs(db: SQLiteDatabase): Promise<WeightLog[]> {
+  return db.getAllAsync<WeightLog>('SELECT * FROM weight_logs ORDER BY date ASC');
+}

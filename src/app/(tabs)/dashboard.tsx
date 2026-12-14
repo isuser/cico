@@ -8,6 +8,7 @@ import { RecentDaysList } from '@/components/dashboard/recent-days-list';
 import { WeeklyChart } from '@/components/dashboard/weekly-chart';
 import { WeightLogCard } from '@/components/dashboard/weight-log-card';
 import { WeightLogModal } from '@/components/dashboard/weight-log-modal';
+import { WeightScatterChart } from '@/components/dashboard/weight-scatter-chart';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, Spacing } from '@/constants/theme';
@@ -42,6 +43,7 @@ export default function DashboardScreen() {
     calorieGoal,
     latestWeightKg,
     latestWeightDate,
+    weightHistory,
     refresh,
   } = useWeekSummary(weekStart);
 
@@ -125,6 +127,8 @@ export default function DashboardScreen() {
                 dayTotals={exerciseDayTotals}
                 todayIso={todayIso}
               />
+
+              <WeightScatterChart weightHistory={weightHistory} units={units} />
 
               <WeightLogCard
                 isCurrentWeek={isCurrentWeek}

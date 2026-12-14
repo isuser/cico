@@ -188,6 +188,13 @@
       "weekTotal": "Week total",
       "weekTotalValue": "{{value}} kcal burned",
       "emptyState": "Log exercise to see your weekly trends"
+    },
+    "weightChart": {
+      "title": "Weight",
+      "latest": "Latest",
+      "change": "Since {{date}}",
+      "value": "{{value}} {{unit}}",
+      "emptyState": "Log your weight to see your progress over time"
     }
   },
   "cico": {

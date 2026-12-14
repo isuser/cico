@@ -2,10 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 
 import {
   getExerciseLogsForDateRange,
+  getAllWeightLogs,
   getFoodLogsForDateRange,
   getProfile,
   getWeightLogsForRange,
   useDatabase,
+  type WeightLog,
 } from '@/db';
 import { getWeekDates } from '@/lib/date';
 
@@ -19,6 +21,8 @@ export type WeekSummary = {
   calorieGoal: number | null;
   latestWeightKg: number | null;
   latestWeightDate: string | null;
+  /** Every weight entry ever logged (not just this week's), oldest to newest. */
+  weightHistory: WeightLog[];
   refresh: () => Promise<void>;
 };
 
@@ -30,6 +34,7 @@ export function useWeekSummary(weekStart: Date): WeekSummary {
   const [exerciseDayTotals, setExerciseDayTotals] = useState<Record<string, number>>({});
   const [latestWeightKg, setLatestWeightKg] = useState<number | null>(null);
   const [latestWeightDate, setLatestWeightDate] = useState<string | null>(null);
+  const [weightHistory, setWeightHistory] = useState<WeightLog[]>([]);
 
   const weekDates = getWeekDates(weekStart);
   const startIso = weekDates[0];
@@ -37,11 +42,12 @@ export function useWeekSummary(weekStart: Date): WeekSummary {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const [profile, logs, exerciseLogs, weightLogs] = await Promise.all([
+    const [profile, logs, exerciseLogs, weightLogs, allWeightLogs] = await Promise.all([
       getProfile(db),
       getFoodLogsForDateRange(db, startIso, endIso),
       getExerciseLogsForDateRange(db, startIso, endIso),
       getWeightLogsForRange(db, startIso, endIso),
+      getAllWeightLogs(db),
     ]);
 
     const totals: Record<string, number> = {};
@@ -60,6 +66,7 @@ export function useWeekSummary(weekStart: Date): WeekSummary {
     setCalorieGoal(profile?.calorie_goal ?? null);
     setLatestWeightKg(latestWeightThisWeek?.weight ?? null);
     setLatestWeightDate(latestWeightThisWeek?.date ?? null);
+    setWeightHistory(allWeightLogs);
     setLoading(false);
   }, [db, startIso, endIso]);
 
@@ -75,6 +82,7 @@ export function useWeekSummary(weekStart: Date): WeekSummary {
     calorieGoal,
     latestWeightKg,
     latestWeightDate,
+    weightHistory,
     refresh: load,
   };
 }
