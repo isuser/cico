@@ -4,10 +4,12 @@ import {
   getExerciseLogsForDate,
   getFoodLogsForDate,
   getProfile,
+  sumCaloriesBurned,
   useDatabase,
   type ExerciseLog,
   type FoodLog,
 } from '@/db';
+import type { DayCalorieTotals } from '@/lib/goalAlert';
 
 export type DayLog = {
   loading: boolean;
@@ -15,7 +17,8 @@ export type DayLog = {
   exerciseLogs: ExerciseLog[];
   calorieGoal: number | null;
   weightKg: number | null;
-  refresh: () => Promise<void>;
+  /** Reloads the day and resolves with its fresh totals, so callers can react to the change. */
+  refresh: () => Promise<DayCalorieTotals>;
 };
 
 export function useDayLog(date: string): DayLog {
@@ -26,7 +29,7 @@ export function useDayLog(date: string): DayLog {
   const [calorieGoal, setCalorieGoal] = useState<number | null>(null);
   const [weightKg, setWeightKg] = useState<number | null>(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (): Promise<DayCalorieTotals> => {
     setLoading(true);
     const [profile, dayLogs, dayExerciseLogs] = await Promise.all([
       getProfile(db),
@@ -38,6 +41,11 @@ export function useDayLog(date: string): DayLog {
     setLogs(dayLogs);
     setExerciseLogs(dayExerciseLogs);
     setLoading(false);
+    return {
+      calorieGoal: profile?.calorie_goal ?? null,
+      consumed: dayLogs.reduce((sum, log) => sum + log.calories, 0),
+      caloriesBurned: sumCaloriesBurned(dayExerciseLogs),
+    };
   }, [db, date]);
 
   useEffect(() => {

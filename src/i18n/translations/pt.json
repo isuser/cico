@@ -221,7 +221,11 @@
       "duration": "Duração (minutos)",
       "caloriesPreview": "{{calories}} kcal queimadas"
     },
-    "exerciseEntrySummary": "{{minutes}} min · {{calories}} kcal queimadas"
+    "exerciseEntrySummary": "{{minutes}} min · {{calories}} kcal queimadas",
+    "goalReached": {
+      "title": "Meta atingida",
+      "message": "Você atingiu sua meta de calorias de hoje."
+    }
   },
   "addFood": {
     "productNotFound": {
