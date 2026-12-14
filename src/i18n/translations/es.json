@@ -188,6 +188,13 @@
       "weekTotal": "Total semanal",
       "weekTotalValue": "{{value}} kcal quemadas",
       "emptyState": "Registra ejercicio para ver tus tendencias semanales"
+    },
+    "weightChart": {
+      "title": "Peso",
+      "latest": "Último",
+      "change": "Desde {{date}}",
+      "value": "{{value}} {{unit}}",
+      "emptyState": "Registra tu peso para ver tu progreso a lo largo del tiempo"
     }
   },
   "cico": {

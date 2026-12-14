@@ -74,10 +74,17 @@ export function formatWeekRange(weekStart: Date, t: TranslateFn): string {
   return `${startMonth} ${weekStart.getDate()} – ${endMonth} ${weekEnd.getDate()}`;
 }
 
+/** "Aug 8", or "Aug 8, 2025" with `withYear`. */
+export function formatMonthDay(isoDate: string, t: TranslateFn, withYear = false): string {
+  const date = parseISODate(isoDate);
+  const monthDay = `${t(`date.monthShort.${MONTH_KEYS[date.getMonth()]}`)} ${date.getDate()}`;
+  return withYear ? `${monthDay}, ${date.getFullYear()}` : monthDay;
+}
+
 /** "Today · Aug 8" for today, otherwise "Thu · Aug 7". */
 export function formatDayLabel(isoDate: string, todayIsoDate: string, t: TranslateFn): string {
   const date = parseISODate(isoDate);
-  const monthDay = `${t(`date.monthShort.${MONTH_KEYS[date.getMonth()]}`)} ${date.getDate()}`;
+  const monthDay = formatMonthDay(isoDate, t);
   if (isoDate === todayIsoDate) {
     return t('date.todayLabel', { monthDay });
   }
